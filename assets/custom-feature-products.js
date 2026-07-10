@@ -504,7 +504,7 @@
 
     // Check if variant has Black color AND Medium size - for bundle feature
     const shouldAddBundledProduct = checkForBlackMediumVariant();
-    const softWinterJacketVariantId = '47651531227375';
+    const softWinterJacketVariantId = '46373776752836';
 
     // Add to cart request
     fetch(cartAddUrl, config)

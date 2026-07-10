@@ -22,6 +22,27 @@
   const modalVariantId = document.getElementById('fp-modal-variant-id');
   const modalAddBtn = document.getElementById('fp-modal-add-btn');
   const modalError = document.getElementById('fp-modal-error');
+  const modalAddBtnText = modalAddBtn ? modalAddBtn.querySelector('.fp-modal__add-btn-text') : null;
+  const modalSpinner = modalAddBtn ? modalAddBtn.querySelector('.fp-modal__spinner') : null;
+
+  // Static color name -> swatch color lookup (shared across all modal opens)
+  const COLOR_MAP = {
+    'white': '#ffffff',
+    'black': '#000000',
+    'red': '#e53935',
+    'blue': '#1e88e5',
+    'green': '#43a047',
+    'yellow': '#fdd835',
+    'orange': '#fb8c00',
+    'pink': '#ec407a',
+    'purple': '#8e24aa',
+    'grey': '#757575',
+    'gray': '#757575',
+    'brown': '#6d4c41',
+    'navy': '#1a237e',
+    'beige': '#d7ccc8',
+    'cream': '#fffdd0'
+  };
 
   /**
    * Initialize when DOM is ready
@@ -32,6 +53,9 @@
     initIconButtons();
     initModalClose();
     initFormSubmit();
+
+    // Close open size dropdowns on any outside click (registered once, not per modal open)
+    document.addEventListener('click', closeAllDropdowns);
   });
 
   /**
@@ -194,25 +218,8 @@
           const colorTint = document.createElement('span');
           colorTint.className = 'fp-modal__color-tint';
           // Map color name to actual color value
-          const colorMap = {
-            'white': '#ffffff',
-            'black': '#000000',
-            'red': '#e53935',
-            'blue': '#1e88e5',
-            'green': '#43a047',
-            'yellow': '#fdd835',
-            'orange': '#fb8c00',
-            'pink': '#ec407a',
-            'purple': '#8e24aa',
-            'grey': '#757575',
-            'gray': '#757575',
-            'brown': '#6d4c41',
-            'navy': '#1a237e',
-            'beige': '#d7ccc8',
-            'cream': '#fffdd0'
-          };
           const colorValue = value.toLowerCase();
-          colorTint.style.backgroundColor = colorMap[colorValue] || colorValue;
+          colorTint.style.backgroundColor = COLOR_MAP[colorValue] || colorValue;
           colorBtn.appendChild(colorTint);
 
           // Create text span
@@ -294,9 +301,6 @@
 
       modalOptions.appendChild(optionGroup);
     });
-
-    // Close dropdowns when clicking outside
-    document.addEventListener('click', closeAllDropdowns);
   }
 
   /**
@@ -387,7 +391,7 @@
       // Not all options selected yet - keep button enabled but no variant set
       modalVariantId.value = '';
       modalAddBtn.disabled = false;
-      modalAddBtn.querySelector('.fp-modal__add-btn-text').textContent = 'ADD TO CART';
+      if (modalAddBtnText) modalAddBtnText.textContent = 'ADD TO CART';
       return;
     }
 
@@ -412,10 +416,10 @@
       // Enable/disable button based on availability
       if (matchingVariant.available) {
         modalAddBtn.disabled = false;
-        modalAddBtn.querySelector('.fp-modal__add-btn-text').textContent = 'ADD TO CART';
+        if (modalAddBtnText) modalAddBtnText.textContent = 'ADD TO CART';
       } else {
         modalAddBtn.disabled = true;
-        modalAddBtn.querySelector('.fp-modal__add-btn-text').textContent = 'SOLD OUT';
+        if (modalAddBtnText) modalAddBtnText.textContent = 'SOLD OUT';
       }
     } else {
       modalVariantId.value = '';
@@ -461,8 +465,7 @@
     // Disable button and show loading
     modalAddBtn.disabled = true;
     modalAddBtn.classList.add('loading');
-    const spinner = modalAddBtn.querySelector('.fp-modal__spinner');
-    if (spinner) spinner.classList.remove('hidden');
+    if (modalSpinner) modalSpinner.classList.remove('hidden');
 
     hideError();
 
@@ -578,8 +581,7 @@
         // Re-enable button
         modalAddBtn.disabled = false;
         modalAddBtn.classList.remove('loading');
-        const spinner = modalAddBtn.querySelector('.fp-modal__spinner');
-        if (spinner) spinner.classList.add('hidden');
+        if (modalSpinner) modalSpinner.classList.add('hidden');
       });
   }
 

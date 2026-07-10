@@ -111,7 +111,7 @@
       "name": "Feature Products Grid",
       "settings": {
         "heading": "Tisso vison in the wild",
-        "subheading": "Tisso Vision in the wild",
+        "subheading": "",
         "heading_alignment": "left",
         "heading_color": "#1a1a1a",
         "desktop_columns": 3,
